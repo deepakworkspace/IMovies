@@ -1,0 +1,482 @@
+
+/* =====================================
+   IMOVIES - CINEMA SEAT SELECTION
+===================================== */
+
+.seat-page {
+  min-height: 100vh;
+  background: #080e19;
+  color: #f8fafc;
+  padding-bottom: 60px;
+  font-family: Arial, sans-serif;
+}
+
+.seat-header {
+  padding: 35px 8%;
+  background: linear-gradient(135deg, #101d32, #111827 70%, #1b2435);
+}
+
+.seat-back-link {
+  color: #d6a84b;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.seat-eyebrow {
+  color: #d6a84b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 25px 0 8px;
+}
+
+.seat-header h1 {
+  font-size: clamp(30px, 5vw, 43px);
+  margin: 0;
+}
+
+.seat-header-subtitle {
+  color: #aab5c5;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* Main layout */
+
+.seat-layout {
+  max-width: 1400px;
+  margin: auto;
+  padding: 35px 5%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 28px;
+  align-items: start;
+}
+
+.seat-main {
+  min-width: 0;
+}
+
+/* Movie details */
+
+.seat-movie-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  background: #121d2e;
+  border: 1px solid #29384d;
+  border-radius: 13px;
+  padding: 20px;
+}
+
+.seat-info-label {
+  color: #d6a84b;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+}
+
+.seat-movie-info h2,
+.seat-movie-info h3 {
+  font-size: 17px;
+  margin: 9px 0 5px;
+  overflow-wrap: anywhere;
+}
+
+.seat-movie-info p {
+  color: #9eacbf;
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Screen */
+
+.screen-container {
+  margin: 55px auto 35px;
+  max-width: 520px;
+  text-align: center;
+}
+
+.screen-shape {
+  height: 9px;
+  width: 85%;
+  margin: auto;
+  background: linear-gradient(90deg, transparent, #d6a84b, transparent);
+  border-radius: 50%;
+  box-shadow: 0 8px 25px rgba(214, 168, 75, 0.25);
+  transform: perspective(100px) rotateX(-10deg);
+}
+
+.screen-container p {
+  color: #9eacbf;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 17px;
+}
+
+/* Seat legend */
+
+.seat-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-bottom: 35px;
+}
+
+.seat-legend > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #b9c4d3;
+  font-size: 12px;
+}
+
+.legend-seat {
+  width: 17px;
+  height: 17px;
+  display: inline-block;
+  border-radius: 5px;
+}
+
+.available-seat {
+  background: #168653;
+}
+
+.selected-seat {
+  background: #d6a84b;
+}
+
+.unavailable-seat {
+  background: #64748b;
+}
+
+/* Seat Grid */
+
+.seat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  align-items: center;
+  padding: 25px 12px;
+  background: #101a2a;
+  border: 1px solid #29384d;
+  border-radius: 14px;
+  overflow-x: auto;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-width: max-content;
+}
+
+.row-label {
+  color: #d6a84b;
+  font-size: 12px;
+  font-weight: 800;
+  width: 16px;
+  text-align: center;
+}
+
+.row-seats {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+
+.cinema-seat {
+  min-width: 37px;
+  height: 34px;
+  padding: 0 4px;
+  border: none;
+  border-radius: 7px 7px 4px 4px;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.seat-available {
+  background: #168653;
+  cursor: pointer;
+}
+
+.seat-available:hover {
+  background: #20ae70;
+  transform: translateY(-3px);
+}
+
+.seat-selected {
+  background: #d6a84b;
+  color: #111827;
+  cursor: pointer;
+}
+
+.seat-locked {
+  background: #d6a84b;
+  color: #111827;
+  cursor: not-allowed;
+}
+
+.seat-unavailable {
+  background: #64748b;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.available-count {
+  text-align: center;
+  color: #9eacbf;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+/* Sidebar and Booking Summary */
+
+.seat-sidebar {
+  position: sticky;
+  top: 25px;
+}
+
+.booking-card {
+  background: #121d2e;
+  border: 1px solid #344158;
+  border-radius: 14px;
+  padding: 23px;
+}
+
+.booking-card .seat-eyebrow {
+  margin-top: 0;
+}
+
+.booking-card h2 {
+  font-size: 21px;
+  margin: 0 0 24px;
+}
+
+.summary-line {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 0;
+  border-bottom: 1px solid #29384d;
+}
+
+.summary-line span,
+.selected-summary > span {
+  color: #9eacbf;
+  font-size: 12px;
+}
+
+.summary-line strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.summary-divider {
+  height: 1px;
+  background: #344158;
+  margin: 18px 0;
+}
+
+.selected-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.selected-summary > strong {
+  color: #d6a84b;
+  font-size: 19px;
+}
+
+.selected-summary .booking-reference {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.lock-notice {
+  color: #d6a84b;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Amount */
+
+.total-amount {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  margin-top: 8px;
+  border-top: 1px solid #344158;
+}
+
+.total-amount span {
+  color: #b9c4d3;
+  font-size: 13px;
+}
+
+.total-amount strong {
+  color: #d6a84b;
+  font-size: 22px;
+}
+
+/* Buttons */
+
+.seat-primary-btn {
+  width: 100%;
+  padding: 13px;
+  background: #d6a84b;
+  color: #111827;
+  border: none;
+  border-radius: 7px;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.seat-primary-btn:hover:not(:disabled) {
+  background: #f1c76f;
+  transform: translateY(-2px);
+}
+
+.seat-primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.selection-hint {
+  color: #9eacbf;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.payment-note {
+  color: #8291a6;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 20px 0 0;
+}
+
+/* Error and Empty */
+
+.seat-error {
+  color: #f87171;
+  text-align: center;
+  margin: 15px 0;
+}
+
+.seat-empty {
+  text-align: center;
+  background: #121d2e;
+  border: 1px solid #29384d;
+  border-radius: 12px;
+  padding: 35px 15px;
+}
+
+.seat-empty p {
+  color: #9eacbf;
+}
+
+.seat-empty button {
+  padding: 10px 20px;
+  background: #d6a84b;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Loading */
+
+.seat-message {
+  min-height: 70vh;
+  background: #080e19;
+  color: #d6a84b;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.seat-loader {
+  width: 35px;
+  height: 35px;
+  border: 3px solid #344158;
+  border-top-color: #d6a84b;
+  border-radius: 50%;
+  animation: seat-spin 0.8s linear infinite;
+}
+
+@keyframes seat-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 950px) {
+  .seat-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .seat-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .seat-header {
+    padding: 25px 5%;
+  }
+
+  .seat-layout {
+    padding: 25px 4%;
+  }
+
+  .seat-movie-info {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .seat-grid {
+    align-items: flex-start;
+  }
+
+  .seat-row {
+    justify-content: flex-start;
+  }
+
+  .cinema-seat {
+    min-width: 31px;
+    height: 31px;
+    font-size: 9px;
+  }
+
+  .row-seats {
+    gap: 5px;
+  }
+
+  .seat-legend {
+    gap: 12px;
+  }
+
+  .seat-legend > div {
+    font-size: 10px;
+  }
+
+  .booking-card {
+    padding: 18px;
+  }
+}
